@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum SessionStatus {
+  WAITING
+  LIVE
+  FINISHED
+}
+
+model Host {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+
+  quizzes Quiz[]
+}
+
+model Quiz {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  createdAt   DateTime   @default(now())
+
+  hostId String
+  host   Host @relation(fields: [hostId], references: [id])
+
+  questions Question[]
+
+  sessions QuizSession[]
+}
+
+model Question {
+  id      String @id @default(cuid())
+
+  question String
+
+  optionA String
+  optionB String
+  optionC String
+  optionD String
+
+  correctAnswer String
+
+  timeLimit Int
+  points Int
+
+  order Int
+
+  quizId String
+  quiz   Quiz @relation(fields: [quizId], references: [id])
+}
+
+model QuizSession {
+  id String @id @default(cuid())
+
+  status SessionStatus
+
+  startedAt DateTime?
+  endedAt DateTime?
+
+  quizId String
+  quiz Quiz @relation(fields: [quizId], references: [id])
+
+  participants Participant[]
+
+  answers Answer[]
+}
+
+model Participant {
+  id String @id @default(cuid())
+
+  name String
+
+  uniqueCode String @unique
+
+  score Int @default(0)
+
+  sessionId String
+  session QuizSession @relation(fields: [sessionId], references: [id])
+
+  answers Answer[]
+}
+
+model Answer {
+  id String @id @default(cuid())
+
+  selectedAnswer String
+
+  isCorrect Boolean
+
+  pointsEarned Int
+
+  participantId String
+  participant Participant @relation(fields: [participantId], references: [id])
+
+  questionId String
+
+  sessionId String
+  session QuizSession @relation(fields: [sessionId], references: [id])
+}
