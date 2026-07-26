@@ -165,6 +165,16 @@ function submitAnswer(socketId, selectedIndex) {
     };
 }
 
+function resetQuiz() {
+    quizState.currentQuestionIndex = 0;
+    quizState.answeredParticipants.clear();
+    quizState.questionStartTime = null;
+
+    for (const socketId in quizState.scores) {
+        quizState.scores[socketId] = 0;
+    }
+}
+
 module.exports = {
     joinParticipant,
     removeParticipant,
@@ -180,5 +190,6 @@ module.exports = {
     getScores,
     hasNextQuestion,
     nextQuestion,
-    getFinalLeaderboard
+    getFinalLeaderboard,
+    resetQuiz
 };

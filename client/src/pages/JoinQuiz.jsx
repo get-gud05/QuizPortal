@@ -2,12 +2,15 @@ import { useState, useEffect } from "react";
 import socket from "../socket/socket";
 
 function JoinQuiz() {
-    
+
+    const [answered, setAnswered] = useState(false);
     const [currentQuestion, setCurrentQuestion] = useState(null);
     const [name, setName] = useState("");
     const [participant, setParticipant] = useState(null);
     const [timeLeft, setTimeLeft] = useState(null);
     const [score, setScore] = useState(0);
+    const [finalLeaderboard, setFinalLeaderboard] = useState(null);
+    const [waitingForNext, setWaitingForNext] = useState(false);
 
     useEffect(() => {
 
@@ -16,7 +19,9 @@ function JoinQuiz() {
         });
 
         socket.on("question", (question) => {
+            setAnswered(false);
             setCurrentQuestion(question);
+            setWaitingForNext(false);
         });
 
         socket.on("timerUpdate", (time) => {
@@ -25,6 +30,14 @@ function JoinQuiz() {
 
         socket.on("scoreUpdate", (data) => {
             setScore(data.score);
+            setCurrentQuestion(null);
+            setWaitingForNext(true);
+        });
+
+        socket.on("finalLeaderboard", (leaderboard) => {
+            setCurrentQuestion(null);
+            setTimeLeft(null);
+            setFinalLeaderboard(leaderboard);
         });
 
         return () => {
@@ -32,6 +45,7 @@ function JoinQuiz() {
             socket.off("question");
             socket.off("timerUpdate");
             socket.off("scoreUpdate");
+            socket.off("finalLeaderboard");
         };
 
     }, []);
@@ -40,6 +54,57 @@ function JoinQuiz() {
         socket.emit("joinQuiz", name);
     };
 
+    function submitAnswer(index) {
+
+        if (answered) return;
+
+        socket.emit("submitAnswer", index);
+
+        setAnswered(true);
+
+    }
+
+    if (finalLeaderboard) {
+        return (
+            <div>
+                <h1>🏆 Final Leaderboard</h1>
+
+                {finalLeaderboard.map((player, index) => (
+                    <div key={player.code} className="border rounded p-3 my-2">
+                        <h3>
+                            #{index + 1} - {player.name}
+                        </h3>
+
+                        <p>Score: {player.score}</p>
+
+                        <p>Code: {player.code}</p>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    if (waitingForNext) {
+        return (
+            <div className="text-center">
+
+                <h2 className="text-2xl font-bold">
+                    Score: {score}
+                </h2>
+
+                <h3 className="mt-6 text-xl">
+                    ✓ Answer Recorded
+                </h3>
+
+                <p className="mt-2">
+                    Next question is starting...
+                </p>
+
+            </div>
+        );
+    }
+
+    
     if (currentQuestion) {
         return (
             <div>
@@ -57,15 +122,21 @@ function JoinQuiz() {
                 {
                     currentQuestion.options.map((option, index) => (
                         <button
-                            key={index}
-                            onClick={() => socket.emit("submitAnswer", index)}
-                            className="block w-full border rounded p-3 my-2 hover:bg-gray-100"
+                        key={index}
+                        onClick={() => submitAnswer(index)}
+                        disabled={answered}
+                        className="block w-full border rounded p-3 my-2 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {option}
                         </button>
                     ))
                 }
 
+                {answered && (
+                    <p className="mt-4 text-green-600 font-semibold">
+                        ✓ Answer submitted. Waiting for the timer to finish...
+                    </p>
+                )}
                 
             </div>
         );

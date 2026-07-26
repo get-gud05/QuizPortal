@@ -75,7 +75,9 @@ function quizSocket(io) {
         });
 
         socket.on("startQuiz", () => {
-
+            
+            quizManager.resetQuiz();
+            
             const question = quizManager.startQuestion();
 
             io.emit("question", question);
