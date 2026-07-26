@@ -1,39 +1,72 @@
 const prisma = require("../prisma/client");
 
-async function createQuiz(req, res) {
+async function getQuiz(req, res) {
 
     try {
 
-        const { title, description } = req.body;
+        const quiz = await prisma.quiz.findFirst();
 
-        if (!title) {
-            return res.status(400).json({
-                message: "Title is required"
+        if (!quiz) {
+            return res.status(404).json({
+                message: "Quiz not found"
             });
         }
 
-        const quiz = await prisma.quiz.create({
-            data: {
-                title,
-                description,
-                hostId: req.user.id
-            }
-        });
-
-        res.status(201).json(quiz);
+        res.json(quiz);
 
     } catch (err) {
 
         console.error(err);
 
         res.status(500).json({
-            message: "Failed to create quiz"
+            message: "Failed to fetch quiz"
         });
 
     }
 
 }
 
+async function updateQuiz(req, res) {
+
+    try {
+
+        const { title, description } = req.body;
+
+        const existing = await prisma.quiz.findFirst();
+
+        if (!existing) {
+            return res.status(404).json({
+                message: "Quiz not found"
+            });
+        }
+
+        const quiz = await prisma.quiz.update({
+            where: {
+                id: existing.id
+            },
+            data: {
+                title,
+                description
+            }
+        });
+
+        res.json(quiz);
+
+    } catch (err) {
+
+        console.error(err);
+
+        res.status(500).json({
+            message: "Failed to update quiz"
+        });
+
+    }
+
+}
+
+
 module.exports = {
-    createQuiz
+    getQuiz,
+    updateQuiz
 };
+
