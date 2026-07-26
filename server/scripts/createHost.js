@@ -1,31 +1,19 @@
-const prisma = require("../prisma/client");
 const bcrypt = require("bcrypt");
+const prisma = require("../prisma/client");
 
 async function main() {
-    const username = "admin";
-    const password = "admin123";
 
-    const existing = await prisma.host.findUnique({
-        where: {
-            username
-        }
-    });
+    const passwordHash = await bcrypt.hash("ieeePass1876", 10);
 
-    if (existing) {
-        console.log("Host already exists.");
-        return;
-    }
-
-    const passwordHash = await bcrypt.hash(password, 10);
-
-    await prisma.host.create({
+    await prisma.host.updateMany({
         data: {
-            username,
+            username: "AdminAks",
             passwordHash
         }
     });
 
-    console.log("Host created successfully.");
+    console.log("Host updated.");
+
 }
 
 main()
