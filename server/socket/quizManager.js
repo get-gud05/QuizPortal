@@ -1,4 +1,4 @@
-const questions = require("./questionBank");
+const prisma = require("../prisma/client");
 const QUIZ_CONFIG = require("../config/quizConfig");
 
 const { v4: uuidv4 } = require("uuid");
@@ -6,7 +6,7 @@ const { v4: uuidv4 } = require("uuid");
 const quizState = {
     participants: [],
 
-    questions,
+    questions: [],
 
     scores: {},
 
@@ -20,6 +20,30 @@ const quizState = {
 
     started: false
 };
+
+async function loadQuestions() {
+
+    const dbQuestions = await prisma.question.findMany({
+        orderBy: {
+            order: "asc"
+        }
+    });
+
+    if (dbQuestions.length === 0) {
+        throw new Error("No questions found");
+    }
+
+    quizState.questions = dbQuestions.map(q => ({
+        question: q.question,
+        options: [
+            q.option1,
+            q.option2,
+            q.option3,
+            q.option4
+        ],
+        answer: q.correctAnswer - 1
+    }));
+}
 
 function joinParticipant(socketId, name) {
 
@@ -166,6 +190,10 @@ function submitAnswer(socketId, selectedIndex) {
 }
 
 function resetQuiz() {
+
+    if (quizState.questions.length === 0) {
+        throw new Error("No questions loaded");
+    }
     quizState.currentQuestionIndex = 0;
     quizState.answeredParticipants.clear();
     quizState.questionStartTime = null;
@@ -191,5 +219,6 @@ module.exports = {
     hasNextQuestion,
     nextQuestion,
     getFinalLeaderboard,
-    resetQuiz
+    resetQuiz,
+    loadQuestions,
 };

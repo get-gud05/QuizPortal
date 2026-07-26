@@ -74,15 +74,29 @@ function quizSocket(io) {
 
         });
 
-        socket.on("startQuiz", () => {
-            
-            quizManager.resetQuiz();
-            
-            const question = quizManager.startQuestion();
+        socket.on("startQuiz", async () => {
 
-            io.emit("question", question);
+            try {
 
-            startTimer(io);
+                await quizManager.loadQuestions();
+
+                quizManager.resetQuiz();
+
+                const question = quizManager.startQuestion();
+
+                io.emit("question", question);
+
+                startTimer(io);
+
+            } catch (err) {
+
+                console.error(err);
+
+                socket.emit("quizError", {
+                    message: err.message
+                });
+
+            }
 
         });
 
