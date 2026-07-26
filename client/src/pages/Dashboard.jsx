@@ -13,6 +13,7 @@ export default function Dashboard() {
     const [questions, setQuestions] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [participants, setParticipants] = useState([]);
+    const [leaderboard, setLeaderboard] = useState([]);
     const [editingQuestion, setEditingQuestion] = useState(null);
 
     useEffect(() => {
@@ -29,9 +30,14 @@ export default function Dashboard() {
             setParticipants(data);
         });
 
+        socket.on("leaderboardUpdate", (data) => {
+            setLeaderboard(data);
+        });
+
         return () => {
 
             socket.off("participantsUpdated");
+            socket.off("leaderboardUpdate");
 
             socket.disconnect();
 
@@ -107,21 +113,22 @@ export default function Dashboard() {
 
     if (!quiz) {
         return (
-            <div className="grid min-h-screen place-items-center"><div className="rounded-2xl bg-white px-6 py-4 font-semibold text-slate-600 shadow-lg">Loading your quiz…</div></div>
+            <div className="screen-shell grid min-h-screen place-items-center"><div className="glass-card rounded-xl px-6 py-4 font-semibold text-[#e4e1d9]">Loading your quiz…</div></div>
         );
     }
 
     return (
 
-        <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
+        <main className="screen-shell min-h-screen px-5 py-8 sm:px-8 sm:py-12">
+        <div className="mx-auto max-w-6xl">
             
             <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
-                <div><p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">Host console</p><h1 className="mt-1 text-4xl font-bold tracking-tight text-slate-900">Quiz dashboard</h1><p className="mt-2 text-slate-500">Create questions, manage players, and launch when ready.</p></div>
+                <div><p className="eyebrow">Host console</p><h1 className="display-title mt-1 text-5xl text-[#f7f2e9]">Quiz dashboard</h1><p className="muted-copy mt-2">Create questions, manage players, and launch when ready.</p></div>
 
                 <button
                     onClick={logout}
-                    className="rounded-xl border border-rose-200 bg-white px-4 py-2.5 font-semibold text-rose-600 transition hover:bg-rose-50"
+                    className="rounded-xl border border-[#b95137]/40 bg-[#351d17] px-4 py-2.5 font-semibold text-[#f0ae7d] transition hover:bg-[#4d2d23]"
                 >
                     Logout
                 </button>
@@ -164,15 +171,15 @@ export default function Dashboard() {
 
             </Modal>
 
-            <section className="mt-8 overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-200/50">
+            <section className="glass-card mt-8 overflow-hidden rounded-[1.25rem]">
 
-                <div className="flex flex-col gap-5 border-b border-slate-100 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-5 border-b border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
 
                     <div>
 
-                        <p className="text-sm font-bold uppercase tracking-[.16em] text-violet-600">Live lobby</p><h2 className="mt-1 text-2xl font-bold text-slate-900">Participants</h2>
+                        <p className="eyebrow text-[#b8c26e]">Live lobby</p><h2 className="display-title mt-1 text-2xl text-[#f7f2e9]">Participants</h2>
 
-                        <p className="text-gray-500">
+                        <p className="text-[#aaa79d]">
                             {participants.length} Joined
                         </p>
 
@@ -180,7 +187,7 @@ export default function Dashboard() {
 
                     <button
                         onClick={startQuiz}
-                        className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-emerald-100 transition hover:bg-emerald-600"
+                        className="olive-button rounded-xl px-6 py-3 font-semibold transition"
                     >
                         Start Quiz
                     </button>
@@ -191,7 +198,7 @@ export default function Dashboard() {
 
                     {participants.length === 0 ? (
 
-                        <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-7 text-center text-slate-500">No participants yet. Ask players to join the quiz.</p>
+                        <p className="soft-panel rounded-xl border-dashed px-4 py-7 text-center text-[#aaa79d]">No participants yet. Ask players to join the quiz.</p>
 
                     ) : (
 
@@ -199,9 +206,9 @@ export default function Dashboard() {
 
                             <div
                                 key={participant.id}
-                                className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 font-medium text-slate-700"
+                                className="soft-panel flex items-center gap-3 rounded-xl p-3 font-medium text-[#e4e1d9]"
                             >
-                                <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-sm font-bold text-white">{participant.name.charAt(0).toUpperCase()}</span>{participant.name}
+                                <span className="grid h-8 w-8 place-items-center rounded-full bg-[#596427] text-sm font-bold text-white">{participant.name.charAt(0).toUpperCase()}</span>{participant.name}
                             </div>
 
                         ))
@@ -212,6 +219,32 @@ export default function Dashboard() {
 
             </section>
 
+            <section className="glass-card mt-8 overflow-hidden rounded-[1.25rem]">
+                <div className="border-b border-white/10 p-6">
+                    <p className="eyebrow text-[#b8c26e]">Live results</p>
+                    <h2 className="display-title mt-1 text-2xl text-[#f7f2e9]">Leaderboard</h2>
+                </div>
+
+                <div className="p-6">
+                    {leaderboard.length === 0 ? (
+                        <p className="soft-panel rounded-xl border-dashed px-4 py-7 text-center text-[#aaa79d]">The leaderboard will appear when participants join.</p>
+                    ) : (
+                        <div className="space-y-3">
+                            {leaderboard.map((player, index) => (
+                                <div key={player.code} className="soft-panel flex items-center justify-between rounded-xl p-4">
+                                    <div className="flex items-center gap-3">
+                                        <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#596427] text-sm font-bold text-white">#{index + 1}</span>
+                                        <div><p className="font-semibold text-[#f7f2e9]">{player.name}</p><p className="text-sm font-medium text-[#aaa79d]">Code: {player.code}</p></div>
+                                    </div>
+                                    <span className="rounded-lg bg-[#3d4425] px-3 py-1.5 font-bold text-[#dce598]">{player.score} pts</span>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+            </section>
+
+        </div>
         </main>
 
     );

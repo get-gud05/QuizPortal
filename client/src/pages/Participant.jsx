@@ -14,6 +14,7 @@ export default function Participant() {
 
     const [leaderboard, setLeaderboard] = useState(null);
     const [waitingStatus, setWaitingStatus] = useState(null);
+    const [participantCode, setParticipantCode] = useState("");
 
     function joinQuiz() {
 
@@ -30,8 +31,9 @@ export default function Participant() {
 
         socket.emit("joinQuiz", name);
 
-        socket.on("joined", () => {
+        socket.on("joined", (participant) => {
             setJoined(true);
+            setParticipantCode(participant.code);
         });
 
         socket.on("question", (question) => {
@@ -64,11 +66,11 @@ export default function Participant() {
 
         return (
 
-            <main className="flex min-h-screen items-center justify-center px-5 py-10">
+            <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
 
-                <section className="w-full max-w-2xl rounded-[2rem] border border-white bg-white/90 p-6 shadow-2xl shadow-indigo-950/10 backdrop-blur sm:p-10">
+                <section className="glass-card w-full max-w-2xl rounded-[1.25rem] p-6 sm:p-10">
 
-                    <div className="mb-8 text-center"><div className="mb-3 text-4xl">🏆</div><p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">Quiz complete</p><h1 className="mt-2 text-4xl font-bold text-slate-900">Final leaderboard</h1></div>
+                    <div className="mb-8 text-center"><div className="mb-4 text-4xl">🏆</div><p className="eyebrow text-[#b8c26e]">Quiz complete</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Final leaderboard</h1></div>
 
                     <div className="space-y-3">
 
@@ -76,20 +78,22 @@ export default function Participant() {
 
                             <div
                                 key={player.code}
-                                className="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50 p-4 transition hover:-translate-y-0.5 hover:bg-indigo-50"
+                                className="soft-panel flex items-center justify-between rounded-xl p-4 transition hover:-translate-y-0.5"
                             >
 
                                 <div>
 
-                                    <span className="mr-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+                                    <span className="mr-3 inline-grid h-8 w-8 place-items-center rounded-lg bg-[#596427] text-sm font-bold text-[#f7f2e9]">
                                         #{index + 1}
                                     </span>
 
                                     {player.name}
 
+                                    <p className="ml-11 mt-1 text-sm font-medium text-[#aaa79d]">Code: {player.code}</p>
+
                                 </div>
 
-                                <div className="rounded-lg bg-white px-3 py-1.5 font-bold text-indigo-700 shadow-sm">
+                                <div className="rounded-lg bg-[#3d4425] px-3 py-1.5 font-bold text-[#dce598]">
                                     {player.score} pts
                                 </div>
 
@@ -111,24 +115,25 @@ export default function Participant() {
 
         return (
 
-            <main className="flex min-h-screen items-center justify-center px-5 py-10">
+            <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
 
-                <section className="w-full max-w-2xl rounded-[2rem] border border-white bg-white/90 p-6 shadow-2xl shadow-indigo-950/10 backdrop-blur sm:p-10">
+                <section className="glass-card w-full max-w-2xl rounded-[1.25rem] p-6 sm:p-10">
 
                     <div className="mb-8 flex items-center justify-between">
 
-                        <div className="rounded-xl bg-amber-50 px-4 py-2 text-lg font-bold text-amber-700">
+                        <div className="rounded-xl bg-[#493321] px-4 py-2 text-lg font-bold text-[#f0ae7d]">
                             ⏱ {timeLeft}s
                         </div>
 
-                        <div className="rounded-xl bg-violet-50 px-4 py-2 text-lg font-bold text-violet-700">
+                        <div className="rounded-xl bg-[#3d4425] px-4 py-2 text-lg font-bold text-[#dce598]">
                             ✦ {score} pts
                         </div>
 
                     </div>
 
-                    <p className="mb-2 text-sm font-bold uppercase tracking-[.18em] text-violet-600">Choose one answer</p>
-                    <h2 className="mb-8 text-2xl font-bold leading-snug text-slate-900 sm:text-3xl">
+                    <p className="eyebrow mb-2">Choose one answer</p>
+                    <p className="mb-5 text-sm font-medium text-[#aaa79d]">Your player code: <span className="rounded-md bg-[#303724] px-2 py-1 font-bold tracking-wider text-[#dce598]">{participantCode}</span></p>
+                    <h2 className="display-title mb-8 text-3xl leading-snug text-[#f7f2e9] sm:text-4xl">
                         {currentQuestion.question}
                     </h2>
 
@@ -149,9 +154,9 @@ export default function Participant() {
 
                                 }}
                                 disabled={selectedAnswer !== null}
-                                className="group flex w-full items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:shadow-md disabled:bg-slate-100"
+                                className="soft-panel group flex w-full items-center gap-4 rounded-xl p-4 text-left font-medium text-[#e4e1d9] transition hover:border-[#d5795c]/60 hover:bg-[#4b2d23]/50 disabled:opacity-50"
                             >
-                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-sm font-bold text-slate-500 transition group-hover:bg-indigo-600 group-hover:text-white">{String.fromCharCode(65 + index)}</span>{option}
+                                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#343329] text-sm font-bold text-[#aaa79d] transition group-hover:bg-[#b95137] group-hover:text-white">{String.fromCharCode(65 + index)}</span>{option}
                             </button>
 
                         ))}
@@ -171,23 +176,24 @@ export default function Participant() {
         const isFinalQuestion = waitingStatus === "leaderboard";
 
         return (
-            <main className="flex min-h-screen items-center justify-center px-5 py-10">
-                <section className="w-full max-w-xl rounded-[2rem] border border-white bg-white/90 p-10 text-center shadow-2xl shadow-indigo-950/10 backdrop-blur">
+            <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
+                <section className="glass-card w-full max-w-xl rounded-[1.25rem] p-10 text-center">
                     <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-50 text-3xl">
                         {isFinalQuestion ? "🏆" : "✓"}
                     </div>
-                    <p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">Answer recorded</p>
-                    <h1 className="mt-2 text-3xl font-bold text-slate-900">
+                    <p className="eyebrow">Answer recorded</p>
+                    <h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">
                         {isFinalQuestion ? "Waiting for leaderboard" : "Waiting for next question"}
                     </h1>
-                    <p className="mt-4 text-slate-500">
+                    <p className="muted-copy mt-4">
                         {isFinalQuestion
                             ? "The final scores are being prepared."
                             : "The next question will appear when the timer ends."}
                     </p>
-                    <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-violet-50 px-4 py-2 font-semibold text-violet-700">
+                    <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#3d4425] px-4 py-2 font-semibold text-[#dce598]">
                         ✦ {score} pts
                     </div>
+                    <p className="mt-4 text-sm font-medium text-[#aaa79d]">Player code: <span className="font-bold tracking-wider text-[#dce598]">{participantCode}</span></p>
                 </section>
             </main>
         );
@@ -198,15 +204,17 @@ export default function Participant() {
 
         return (
 
-            <main className="flex min-h-screen items-center justify-center px-5 py-10">
+            <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
 
-                <section className="w-full max-w-xl rounded-[2rem] border border-white bg-white/90 p-10 text-center shadow-2xl shadow-indigo-950/10 backdrop-blur">
+                <section className="glass-card w-full max-w-xl rounded-[1.25rem] p-10 text-center">
 
-                    <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-50 text-3xl">⌛</div><p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">You’re in</p><h1 className="mt-2 text-3xl font-bold text-slate-900">Waiting for the host</h1>
+                    <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-[#3d4425] text-3xl">⌛</div><p className="eyebrow">You’re in</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Waiting for the host</h1>
 
-                    <p className="mt-4 text-slate-500">
-                        Current score: <strong className="text-indigo-700">{score} pts</strong>
+                    <p className="muted-copy mt-4">
+                        Current score: <strong className="text-[#dce598]">{score} pts</strong>
                     </p>
+
+                    <p className="mt-3 text-sm font-medium text-[#aaa79d]">Your player code: <span className="rounded-md bg-[#303724] px-2 py-1 font-bold tracking-wider text-[#dce598]">{participantCode}</span></p>
 
                 </section>
 
@@ -218,22 +226,22 @@ export default function Participant() {
 
     return (
 
-        <main className="flex min-h-screen items-center justify-center px-5 py-10">
+        <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
 
-            <section className="w-full max-w-md rounded-[2rem] border border-white bg-white/90 p-8 shadow-2xl shadow-indigo-950/10 backdrop-blur sm:p-10">
+            <section className="glass-card w-full max-w-md rounded-[1.25rem] p-8 sm:p-10">
 
-                <div className="mb-8 text-center"><div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-2xl text-white shadow-lg shadow-indigo-200">◉</div><p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">Player access</p><h1 className="mt-2 text-3xl font-bold text-slate-900">Join the quiz</h1><p className="mt-2 text-slate-500">Enter your name to take your seat.</p></div>
+                <div className="mb-8"><div className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-[#4d2d23] text-2xl text-[#f0ae7d]">◉</div><p className="eyebrow">Player access</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Join the quiz</h1><p className="muted-copy mt-3">Enter your name to take your seat.</p></div>
 
                 <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
-                    className="mb-4 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                    className="field-dark mb-4 w-full rounded-xl px-4 py-3 transition"
                 />
 
                 <button
                     onClick={joinQuiz}
-                    className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:brightness-110 active:scale-[.99]"
+                    className="coral-button w-full rounded-xl py-3 font-semibold transition active:scale-[.99]"
                 >
                     Join
                 </button>

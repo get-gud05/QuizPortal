@@ -32,6 +32,8 @@ function quizSocket(io) {
                     });
                 }
 
+                io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
+
                 console.log("Question Time Over");
 
                 setTimeout(() => {
@@ -62,6 +64,8 @@ function quizSocket(io) {
 
         console.log("Connected:", socket.id);
 
+        socket.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
+
         socket.on("joinQuiz", (name) => {
 
             const participant = quizManager.joinParticipant(
@@ -71,6 +75,7 @@ function quizSocket(io) {
             socket.emit("joined", participant);
 
             io.emit("participantsUpdated", quizManager.getParticipants());
+            io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
 
         });
 
@@ -81,6 +86,8 @@ function quizSocket(io) {
                 await quizManager.loadQuestions();
 
                 quizManager.resetQuiz();
+
+                io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
 
                 const question = quizManager.startQuestion();
 
@@ -116,6 +123,8 @@ function quizSocket(io) {
                 isFinalQuestion: !quizManager.hasNextQuestion()
             });
 
+            io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
+
             console.log(
                 socket.id,
                 result.correct ? "Correct" : "Wrong",
@@ -132,6 +141,8 @@ function quizSocket(io) {
                 "participantsUpdated",
                 quizManager.getParticipants()
             );
+
+            io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
 
             console.log("Disconnected");
 

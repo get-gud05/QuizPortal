@@ -7,15 +7,15 @@ export default function QuestionTable({
 
     return (
 
-        <section className="overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-200/50">
+        <section className="glass-card overflow-hidden rounded-[1.25rem]">
 
-            <div className="flex flex-col gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-4 border-b border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
 
-                <div><p className="text-sm font-bold uppercase tracking-[.16em] text-violet-600">Question bank</p><h2 className="mt-1 text-2xl font-bold text-slate-900">Questions</h2></div>
+                <div><p className="eyebrow">Question bank</p><h2 className="display-title mt-1 text-3xl text-[#f7f2e9]">Questions</h2></div>
 
                 <button
                     onClick={onAdd}
-                    className="rounded-xl bg-indigo-600 px-4 py-2.5 font-semibold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700"
+                    className="coral-button rounded-xl px-4 py-2.5 font-semibold transition"
                 >
                     + Add Question
                 </button>
@@ -26,9 +26,9 @@ export default function QuestionTable({
 
                 <thead>
 
-                    <tr className="border-b border-slate-100 bg-slate-50 text-xs uppercase tracking-[.12em] text-slate-500">
+                    <tr className="border-b border-white/10 bg-black/10 text-xs uppercase tracking-[.12em] text-[#aaa79d]">
 
-                        <th className="text-left py-3">#</th>
+                        <th className="py-3 pl-6 text-left">#</th>
                         <th className="text-left">Question</th>
                         <th className="text-center">Actions</th>
 
@@ -42,11 +42,11 @@ export default function QuestionTable({
 
                         <tr
                             key={q.id}
-                            className="border-b border-slate-100 last:border-0 hover:bg-indigo-50/40"
+                            className="border-b border-white/8 last:border-0 hover:bg-white/4"
                         >
 
                             <td className="py-4 pl-6">
-                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-50 text-sm font-bold text-indigo-700">{index + 1}</span>
+                                <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#4d2d23] text-sm font-bold text-[#f0ae7d]">{index + 1}</span>
                             </td>
 
                             <td>
@@ -57,14 +57,14 @@ export default function QuestionTable({
 
                                 <button
                                     onClick={() => onEdit(q)}
-                                    className="mr-4 font-semibold text-indigo-600 hover:text-indigo-800"
+                                    className="mr-4 font-semibold text-[#b8c26e] hover:text-[#dce598]"
                                 >
                                     Edit
                                 </button>
 
                                 <button
                                     onClick={() => onDelete(q.id)}
-                                    className="font-semibold text-rose-600 hover:text-rose-800"
+                                    className="font-semibold text-[#d5795c] hover:text-[#f0ae7d]"
                                 >
                                     Delete
                                 </button>
