@@ -14,46 +14,42 @@ enum SessionStatus {
 }
 
 model Host {
-  id           String   @id @default(cuid())
-  username     String   @unique
+  id           String @id @default(cuid())
+  username     String @unique
   passwordHash String
 
   quizzes Quiz[]
 }
 
 model Quiz {
-  id          String     @id @default(cuid())
+  id          Int      @id @default(autoincrement())
   title       String
   description String?
-  createdAt   DateTime   @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   hostId String
-  host   Host @relation(fields: [hostId], references: [id])
+  host   Host   @relation(fields: [hostId], references: [id])
 
   questions Question[]
-
-  sessions QuizSession[]
+  sessions  QuizSession[]
 }
 
 model Question {
-  id      String @id @default(cuid())
-
+  id       Int    @id @default(autoincrement())
   question String
 
-  optionA String
-  optionB String
-  optionC String
-  optionD String
+  option1 String
+  option2 String
+  option3 String
+  option4 String
 
-  correctAnswer String
+  correctAnswer Int
+  order         Int
 
-  timeLimit Int
-  points Int
-
-  order Int
-
-  quizId String
-  quiz   Quiz @relation(fields: [quizId], references: [id])
+  quizId  Int
+  quiz    Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  answers Answer[]
 }
 
 model QuizSession {
@@ -62,10 +58,10 @@ model QuizSession {
   status SessionStatus
 
   startedAt DateTime?
-  endedAt DateTime?
+  endedAt   DateTime?
 
-  quizId String
-  quiz Quiz @relation(fields: [quizId], references: [id])
+  quizId Int
+  quiz   Quiz @relation(fields: [quizId], references: [id])
 
   participants Participant[]
 
@@ -82,7 +78,7 @@ model Participant {
   score Int @default(0)
 
   sessionId String
-  session QuizSession @relation(fields: [sessionId], references: [id])
+  session   QuizSession @relation(fields: [sessionId], references: [id])
 
   answers Answer[]
 }
@@ -97,10 +93,11 @@ model Answer {
   pointsEarned Int
 
   participantId String
-  participant Participant @relation(fields: [participantId], references: [id])
+  participant   Participant @relation(fields: [participantId], references: [id])
 
-  questionId String
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id])
 
   sessionId String
-  session QuizSession @relation(fields: [sessionId], references: [id])
+  session   QuizSession @relation(fields: [sessionId], references: [id])
 }
