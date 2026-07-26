@@ -3,9 +3,11 @@ import socket from "../socket/socket";
 
 function JoinQuiz() {
     
-    const [started, setStarted] = useState(false);
+    const [currentQuestion, setCurrentQuestion] = useState(null);
     const [name, setName] = useState("");
     const [participant, setParticipant] = useState(null);
+    const [timeLeft, setTimeLeft] = useState(null);
+    const [score, setScore] = useState(0);
 
     useEffect(() => {
 
@@ -13,13 +15,23 @@ function JoinQuiz() {
             setParticipant(data);
         });
 
-        socket.on("quizStarted", () => {
-            setStarted(true);
+        socket.on("question", (question) => {
+            setCurrentQuestion(question);
+        });
+
+        socket.on("timerUpdate", (time) => {
+            setTimeLeft(time);
+        });
+
+        socket.on("scoreUpdate", (data) => {
+            setScore(data.score);
         });
 
         return () => {
             socket.off("joined");
-            socket.off("quizStarted");
+            socket.off("question");
+            socket.off("timerUpdate");
+            socket.off("scoreUpdate");
         };
 
     }, []);
@@ -28,10 +40,33 @@ function JoinQuiz() {
         socket.emit("joinQuiz", name);
     };
 
-    if (started) {
+    if (currentQuestion) {
         return (
             <div>
-                <h1>🎉 Quiz Started!</h1>
+
+                <div className="flex justify-between items-center mb-4">
+                    <h2>Score: {score}</h2>
+
+                    {timeLeft !== null && (
+                        <h2>Time Left: {timeLeft}s</h2>
+                    )}
+                </div>
+
+                <h2>{currentQuestion.question}</h2>
+
+                {
+                    currentQuestion.options.map((option, index) => (
+                        <button
+                            key={index}
+                            onClick={() => socket.emit("submitAnswer", index)}
+                            className="block w-full border rounded p-3 my-2 hover:bg-gray-100"
+                        >
+                            {option}
+                        </button>
+                    ))
+                }
+
+                
             </div>
         );
     }
