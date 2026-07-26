@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
-import QuizInfo from "../components/QuizInfo";
 import QuestionTable from "../components/QuestionTable";
 import Modal from "../components/Modal";
 import QuestionForm from "../components/QuestionForm";
@@ -108,30 +107,26 @@ export default function Dashboard() {
 
     if (!quiz) {
         return (
-            <h2 className="text-center mt-10">
-                Loading...
-            </h2>
+            <div className="grid min-h-screen place-items-center"><div className="rounded-2xl bg-white px-6 py-4 font-semibold text-slate-600 shadow-lg">Loading your quiz…</div></div>
         );
     }
 
     return (
 
-        <div className="max-w-6xl mx-auto p-8">
+        <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
             
-            <div className="flex justify-between items-center mb-8">
+            <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
-                <h1 className="text-3xl font-bold">
-                    Dashboard
-                </h1>
+                <div><p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">Host console</p><h1 className="mt-1 text-4xl font-bold tracking-tight text-slate-900">Quiz dashboard</h1><p className="mt-2 text-slate-500">Create questions, manage players, and launch when ready.</p></div>
 
                 <button
                     onClick={logout}
-                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
+                    className="rounded-xl border border-rose-200 bg-white px-4 py-2.5 font-semibold text-rose-600 transition hover:bg-rose-50"
                 >
                     Logout
                 </button>
 
-            </div>
+            </header>
             
             <QuestionTable
                 questions={questions}
@@ -169,15 +164,13 @@ export default function Dashboard() {
 
             </Modal>
 
-            <div className="bg-white rounded-xl shadow p-6 mt-8">
+            <section className="mt-8 overflow-hidden rounded-[1.5rem] border border-slate-100 bg-white shadow-xl shadow-slate-200/50">
 
-                <div className="flex justify-between items-center">
+                <div className="flex flex-col gap-5 border-b border-slate-100 p-6 sm:flex-row sm:items-center sm:justify-between">
 
                     <div>
 
-                        <h2 className="text-2xl font-bold">
-                            Participants
-                        </h2>
+                        <p className="text-sm font-bold uppercase tracking-[.16em] text-violet-600">Live lobby</p><h2 className="mt-1 text-2xl font-bold text-slate-900">Participants</h2>
 
                         <p className="text-gray-500">
                             {participants.length} Joined
@@ -187,20 +180,18 @@ export default function Dashboard() {
 
                     <button
                         onClick={startQuiz}
-                        className="bg-green-600 text-white px-6 py-3 rounded-lg"
+                        className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white shadow-lg shadow-emerald-100 transition hover:bg-emerald-600"
                     >
                         Start Quiz
                     </button>
 
                 </div>
 
-                <div className="mt-6 space-y-2">
+                <div className="space-y-2 p-6">
 
                     {participants.length === 0 ? (
 
-                        <p className="text-gray-500">
-                            No participants yet.
-                        </p>
+                        <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 py-7 text-center text-slate-500">No participants yet. Ask players to join the quiz.</p>
 
                     ) : (
 
@@ -208,9 +199,9 @@ export default function Dashboard() {
 
                             <div
                                 key={participant.id}
-                                className="border rounded-lg p-3"
+                                className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 font-medium text-slate-700"
                             >
-                                {participant.name}
+                                <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-sm font-bold text-white">{participant.name.charAt(0).toUpperCase()}</span>{participant.name}
                             </div>
 
                         ))
@@ -219,9 +210,9 @@ export default function Dashboard() {
 
                 </div>
 
-            </div>
+            </section>
 
-        </div>
+        </main>
 
     );
 

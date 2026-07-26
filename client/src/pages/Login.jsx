@@ -39,19 +39,21 @@ export default function Login() {
 
     return (
 
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <main className="flex min-h-screen items-center justify-center px-5 py-10">
 
             <form
                 onSubmit={handleLogin}
-                className="bg-white p-8 rounded-xl shadow-lg w-96"
+                className="w-full max-w-md rounded-[2rem] border border-white bg-white/90 p-8 shadow-2xl shadow-indigo-950/10 backdrop-blur sm:p-10"
             >
-
-                <h1 className="text-3xl font-bold mb-6 text-center">
-                    Admin Login
-                </h1>
+                <div className="mb-8 text-center">
+                    <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-2xl text-white shadow-lg shadow-indigo-200">✦</div>
+                    <p className="text-sm font-bold uppercase tracking-[.18em] text-violet-600">Host access</p>
+                    <h1 className="mt-2 text-3xl font-bold text-slate-900">Welcome back</h1>
+                    <p className="mt-2 text-slate-500">Sign in to manage your quiz.</p>
+                </div>
 
                 {error && (
-                    <p className="text-red-500 mb-4">
+                    <p className="mb-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600">
                         {error}
                     </p>
                 )}
@@ -61,7 +63,7 @@ export default function Login() {
                     placeholder="Username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="w-full border rounded-lg p-3 mb-4"
+                    className="mb-4 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 />
 
                 <input
@@ -69,19 +71,19 @@ export default function Login() {
                     placeholder="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full border rounded-lg p-3 mb-6"
+                    className="mb-6 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 />
 
                 <button
                     type="submit"
-                    className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700"
+                    className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:brightness-110 active:scale-[.99]"
                 >
                     Login
                 </button>
 
             </form>
 
-        </div>
+        </main>
 
     );
 }

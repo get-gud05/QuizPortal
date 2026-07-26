@@ -112,6 +112,10 @@ function quizSocket(io) {
                 return;
             }
 
+            socket.emit("answerSubmitted", {
+                isFinalQuestion: !quizManager.hasNextQuestion()
+            });
+
             console.log(
                 socket.id,
                 result.correct ? "Correct" : "Wrong",

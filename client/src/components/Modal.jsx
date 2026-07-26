@@ -4,11 +4,11 @@ export default function Modal({ open, title, children, onClose }) {
 
     return (
 
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 px-5 py-8 backdrop-blur-sm">
 
-            <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl">
+            <div className="w-full max-w-2xl overflow-hidden rounded-[1.75rem] bg-white shadow-2xl shadow-slate-950/30">
 
-                <div className="flex justify-between items-center p-5 border-b">
+                <div className="flex items-center justify-between border-b border-slate-100 p-6">
 
                     <h2 className="text-2xl font-bold">
                         {title}
@@ -16,14 +16,14 @@ export default function Modal({ open, title, children, onClose }) {
 
                     <button
                         onClick={onClose}
-                        className="text-2xl"
+                        className="grid h-9 w-9 place-items-center rounded-full text-2xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                     >
                         ×
                     </button>
 
                 </div>
 
-                <div className="p-6">
+                <div className="p-6 sm:p-8">
 
                     {children}
 

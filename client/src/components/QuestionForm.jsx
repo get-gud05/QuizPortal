@@ -49,42 +49,42 @@ export default function QuestionForm({
         >
 
             <input
-                className="w-full border p-3 rounded"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 placeholder="Question"
                 value={question}
                 onChange={(e)=>setQuestion(e.target.value)}
             />
 
             <input
-                className="w-full border p-3 rounded"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 placeholder="Option 1"
                 value={option1}
                 onChange={(e)=>setOption1(e.target.value)}
             />
 
             <input
-                className="w-full border p-3 rounded"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 placeholder="Option 2"
                 value={option2}
                 onChange={(e)=>setOption2(e.target.value)}
             />
 
             <input
-                className="w-full border p-3 rounded"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 placeholder="Option 3"
                 value={option3}
                 onChange={(e)=>setOption3(e.target.value)}
             />
 
             <input
-                className="w-full border p-3 rounded"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 placeholder="Option 4"
                 value={option4}
                 onChange={(e)=>setOption4(e.target.value)}
             />
 
             <select
-                className="w-full border p-3 rounded"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                 value={correctAnswer}
                 onChange={(e)=>setCorrectAnswer(Number(e.target.value))}
             >
@@ -99,13 +99,13 @@ export default function QuestionForm({
                 <button
                     type="button"
                     onClick={onCancel}
-                    className="px-5 py-2 rounded border"
+                    className="rounded-xl border border-slate-200 px-5 py-2.5 font-medium text-slate-600 transition hover:bg-slate-50"
                 >
                     Cancel
                 </button>
 
                 <button
-                    className="bg-blue-600 text-white px-5 py-2 rounded"
+                    className="rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700"
                 >
                     Save Question
                 </button>
