@@ -5,6 +5,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const cors = require("cors");
 
+const ensureAdmin = require("./scripts/createHost");
 const quizSocket = require("./socket/quizSocket");
 const quizRoutes = require("./routes/quizRoutes");
 const questionRoutes = require("./routes/questionRoutes");
@@ -30,6 +31,17 @@ const io = new Server(server, {
 
 quizSocket(io);
 
-server.listen(5000, () => {
-    console.log("Server Running");
-});
+async function startServer() {
+    try {
+        await ensureAdmin();
+        const PORT = process.env.PORT || 5000;
+        server.listen(PORT, () => {
+            console.log(`Server Running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Failed to start server", error);
+        process.exit(1);
+    }
+}
+
+startServer();

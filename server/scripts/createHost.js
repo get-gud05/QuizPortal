@@ -1,23 +1,37 @@
 const bcrypt = require("bcrypt");
 const prisma = require("../prisma/client");
 
-async function main() {
+async function ensureAdmin() {
+    const username = process.env.ADMIN_USERNAME;
+    const password = process.env.ADMIN_PASSWORD;
 
-    const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+    if (!username || !password) {
+        throw new Error("ADMIN_USERNAME and ADMIN_PASSWORD must be set in the environment.");
+    }
 
-    await prisma.host.updateMany({
-        data: {
-            username: process.env.ADMIN_USERNAME,
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const host = await prisma.host.upsert({
+        where: { username },
+        update: {
+            passwordHash
+        },
+        create: {
+            username,
             passwordHash
         }
     });
 
-    console.log("Host updated.");
-
+    console.log(`Admin host ready: ${host.username}`);
+    return host;
 }
 
-main
-    .catch(console.error)
-    .finally(async () => {
-        await prisma.$disconnect();
-    });
+if (require.main === module) {
+    ensureAdmin()
+        .catch(console.error)
+        .finally(async () => {
+            await prisma.$disconnect();
+        });
+}
+
+module.exports = ensureAdmin;
