@@ -15,7 +15,15 @@ export default function QuestionForm({
 
     useEffect(() => {
 
-        if (!initialData) return;
+        if (!initialData) {
+            setQuestion("");
+            setOption1("");
+            setOption2("");
+            setOption3("");
+            setOption4("");
+            setCorrectAnswer(1);
+            return;
+        }
 
         setQuestion(initialData.question);
         setOption1(initialData.option1);
@@ -45,69 +53,118 @@ export default function QuestionForm({
 
         <form
             onSubmit={handleSubmit}
-            className="space-y-4"
+            className="space-y-5"
         >
 
-            <input
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-                placeholder="Question"
-                value={question}
-                onChange={(e)=>setQuestion(e.target.value)}
-            />
+            <div>
 
-            <input
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-                placeholder="Option 1"
-                value={option1}
-                onChange={(e)=>setOption1(e.target.value)}
-            />
+                <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
+                    Question
+                </label>
 
-            <input
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-                placeholder="Option 2"
-                value={option2}
-                onChange={(e)=>setOption2(e.target.value)}
-            />
+                <input
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    placeholder="Enter your question"
+                    className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
+                />
 
-            <input
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-                placeholder="Option 3"
-                value={option3}
-                onChange={(e)=>setOption3(e.target.value)}
-            />
+            </div>
 
-            <input
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-                placeholder="Option 4"
-                value={option4}
-                onChange={(e)=>setOption4(e.target.value)}
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
 
-            <select
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-                value={correctAnswer}
-                onChange={(e)=>setCorrectAnswer(Number(e.target.value))}
-            >
-                <option value={1}>Option 1</option>
-                <option value={2}>Option 2</option>
-                <option value={3}>Option 3</option>
-                <option value={4}>Option 4</option>
-            </select>
+                <div>
 
-            <div className="flex justify-end gap-4">
+                    <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
+                        Option 1
+                    </label>
+
+                    <input
+                        value={option1}
+                        onChange={(e) => setOption1(e.target.value)}
+                        className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
+                    />
+
+                </div>
+
+                <div>
+
+                    <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
+                        Option 2
+                    </label>
+
+                    <input
+                        value={option2}
+                        onChange={(e) => setOption2(e.target.value)}
+                        className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
+                    />
+
+                </div>
+
+                <div>
+
+                    <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
+                        Option 3
+                    </label>
+
+                    <input
+                        value={option3}
+                        onChange={(e) => setOption3(e.target.value)}
+                        className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
+                    />
+
+                </div>
+
+                <div>
+
+                    <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
+                        Option 4
+                    </label>
+
+                    <input
+                        value={option4}
+                        onChange={(e) => setOption4(e.target.value)}
+                        className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
+                    />
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
+                    Correct Answer
+                </label>
+
+                <select
+                    value={correctAnswer}
+                    onChange={(e) => setCorrectAnswer(Number(e.target.value))}
+                    className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition focus:bg-white/10"
+                >
+                    <option value={1}>Option 1</option>
+                    <option value={2}>Option 2</option>
+                    <option value={3}>Option 3</option>
+                    <option value={4}>Option 4</option>
+                </select>
+
+            </div>
+
+            <div className="flex justify-end gap-4 pt-2">
 
                 <button
                     type="button"
                     onClick={onCancel}
-                    className="rounded-xl border border-slate-200 px-5 py-2.5 font-medium text-slate-600 transition hover:bg-slate-50"
+                    className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-[#e4e1d9] transition hover:bg-white/10"
                 >
                     Cancel
                 </button>
 
                 <button
-                    className="rounded-xl bg-indigo-600 px-5 py-2.5 font-semibold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700"
+                    type="submit"
+                    className="rounded-xl bg-[#d5795c] px-6 py-3 font-semibold text-white shadow-lg shadow-[#d5795c]/30 transition hover:bg-[#c96849]"
                 >
-                    Save Question
+                    {initialData ? "Update Question" : "Save Question"}
                 </button>
 
             </div>

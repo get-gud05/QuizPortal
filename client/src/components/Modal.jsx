@@ -4,26 +4,34 @@ export default function Modal({ open, title, children, onClose }) {
 
     return (
 
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 px-5 py-8 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e1118]/75 backdrop-blur-md px-5 py-8">
 
-            <div className="w-full max-w-2xl overflow-hidden rounded-[1.75rem] bg-white shadow-2xl shadow-slate-950/30">
+            <div className="glass-card w-full max-w-2xl overflow-hidden rounded-[1.75rem]">
 
-                <div className="flex items-center justify-between border-b border-slate-100 p-6">
+                <div className="flex items-center justify-between border-b border-white/10 px-8 py-6">
 
-                    <h2 className="text-2xl font-bold">
-                        {title}
-                    </h2>
+                    <div>
+
+                        <p className="eyebrow text-[#d5795c]">
+                            Quiz Manager
+                        </p>
+
+                        <h2 className="display-title mt-1 text-3xl text-[#f7f2e9]">
+                            {title}
+                        </h2>
+
+                    </div>
 
                     <button
                         onClick={onClose}
-                        className="grid h-9 w-9 place-items-center rounded-full text-2xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                        className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-2xl text-[#aaa79d] transition hover:bg-white/10 hover:text-[#f7f2e9]"
                     >
                         ×
                     </button>
 
                 </div>
 
-                <div className="p-6 sm:p-8">
+                <div className="p-8">
 
                     {children}
 
