@@ -3,11 +3,11 @@ const prisma = require("../prisma/client");
 
 async function main() {
 
-    const passwordHash = await bcrypt.hash("ieeePass1876", 10);
+    const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
 
     await prisma.host.updateMany({
         data: {
-            username: "AdminAks",
+            username: process.env.ADMIN_USERNAME,
             passwordHash
         }
     });

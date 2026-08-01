@@ -70,7 +70,7 @@ export default function Participant() {
 
                 <section className="glass-card w-full max-w-2xl rounded-[1.25rem] p-6 sm:p-10">
 
-                    <div className="mb-8 text-center"><div className="mb-4 text-4xl">🏆</div><p className="eyebrow text-[#b8c26e]">Quiz complete</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Final leaderboard</h1></div>
+                    <div className="mb-8 text-center"><div className="mb-4 text-4xl">🏆</div><p className="eyebrow text-[#b8c26e]">Quiz complete</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Final leaderboard</h1>{participantCode && (<div className="mt-4 inline-block rounded-xl border border-[#596427] bg-[#2d331a] px-4 py-2 text-center"><span className="text-xs uppercase tracking-wider text-[#b8c26e]">Your Code:</span><span className="ml-2 font-mono text-lg font-bold text-[#f7f2e9]">{participantCode}</span>{name && <span className="ml-2 text-sm text-[#aaa79d]">({name})</span>}</div>)}</div>
 
                     <div className="space-y-3">
 
