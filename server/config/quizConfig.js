@@ -1,6 +1,6 @@
 module.exports = {
-    QUESTION_TIME: 20,          // seconds
-    LEADERBOARD_TIME: 5,        // seconds
+    QUESTION_TIME: 20,         
+    LEADERBOARD_TIME: 5,        
 
     MAX_POINTS: 1000,
     MIN_POINTS: 500
