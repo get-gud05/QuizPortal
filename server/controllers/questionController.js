@@ -1,9 +1,7 @@
 const prisma = require("../prisma/client");
 
 async function addQuestion(req, res) {
-
     try {
-
         const {
             question,
             option1,
@@ -64,7 +62,6 @@ async function addQuestion(req, res) {
 
 async function getQuestions(req, res) {
     try {
-
         const questions = await prisma.question.findMany({
             orderBy: {
                 order: "asc"
@@ -74,7 +71,6 @@ async function getQuestions(req, res) {
         res.json(questions);
 
     } catch (err) {
-
         console.error(err);
 
         res.status(500).json({
@@ -85,9 +81,7 @@ async function getQuestions(req, res) {
 }
 
 async function updateQuestion(req, res) {
-
     try {
-
         const { id } = req.params;
 
         const {
@@ -116,7 +110,6 @@ async function updateQuestion(req, res) {
         res.json(updatedQuestion);
 
     } catch (err) {
-
         console.error(err);
 
         res.status(500).json({
@@ -128,9 +121,7 @@ async function updateQuestion(req, res) {
 }
 
 async function deleteQuestion(req, res) {
-
     try {
-
         const { id } = req.params;
 
         await prisma.question.delete({
@@ -144,7 +135,6 @@ async function deleteQuestion(req, res) {
         });
 
     } catch (err) {
-
         console.error(err);
 
         res.status(500).json({
