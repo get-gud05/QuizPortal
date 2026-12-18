@@ -142,7 +142,6 @@ async function deleteQuestion(req, res) {
         });
 
     }
-
 }
 
 module.exports = {

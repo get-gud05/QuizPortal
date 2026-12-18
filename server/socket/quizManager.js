@@ -22,7 +22,6 @@ const quizState = {
 };
 
 async function loadQuestions() {
-
     const dbQuestions = await prisma.question.findMany({
         orderBy: {
             order: "asc"
@@ -46,7 +45,6 @@ async function loadQuestions() {
 }
 
 function joinParticipant(socketId, name) {
-
     const participant = {
         id: socketId,
         name,
@@ -60,7 +58,6 @@ function joinParticipant(socketId, name) {
 }
 
 function removeParticipant(socketId) {
-
     quizState.participants =
         quizState.participants.filter(
             p => p.id !== socketId
