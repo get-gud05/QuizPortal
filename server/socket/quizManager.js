@@ -116,7 +116,8 @@ function startQuestion() {
 
     setQuestionStartTime();
 
-    return getCurrentQuestion();
+    const { question, options } = getCurrentQuestion();
+    return { question, options };
 }
 
 function endQuestion() {
