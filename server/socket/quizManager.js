@@ -89,7 +89,6 @@ function getQuestionStartTime() {
 }
 
 function calculatePoints(answeredAt) {
-
     const timeTaken =
         (answeredAt - quizState.questionStartTime) / 1000;
 
@@ -113,7 +112,6 @@ function clearAnswers() {
 }
 
 function startQuestion() {
-
     quizState.answeredParticipants.clear();
 
     setQuestionStartTime();
@@ -122,7 +120,6 @@ function startQuestion() {
 }
 
 function endQuestion() {
-
     const question = getCurrentQuestion();
 
     for (const [socketId, answer] of quizState.answeredParticipants) {
@@ -151,7 +148,6 @@ function nextQuestion() {
 }
 
 function getFinalLeaderboard() {
-
     return quizState.participants
         .map(participant => ({
             name: participant.name,
@@ -159,11 +155,9 @@ function getFinalLeaderboard() {
             score: quizState.scores[participant.id]
         }))
         .sort((a, b) => b.score - a.score);
-
 }
 
 function submitAnswer(socketId, selectedIndex) {
-
     if (quizState.answeredParticipants.has(socketId)) {
         return {
             accepted: false,
@@ -187,7 +181,6 @@ function submitAnswer(socketId, selectedIndex) {
 }
 
 function resetQuiz() {
-
     if (quizState.questions.length === 0) {
         throw new Error("No questions loaded");
     }
