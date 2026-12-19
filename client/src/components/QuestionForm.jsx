@@ -5,7 +5,6 @@ export default function QuestionForm({
     onSubmit,
     onCancel
 }) {
-
     const [question, setQuestion] = useState("");
     const [option1, setOption1] = useState("");
     const [option2, setOption2] = useState("");
@@ -14,7 +13,6 @@ export default function QuestionForm({
     const [correctAnswer, setCorrectAnswer] = useState(1);
 
     useEffect(() => {
-
         if (!initialData) {
             setQuestion("");
             setOption1("");
@@ -35,7 +33,6 @@ export default function QuestionForm({
     }, [initialData]);
 
     function handleSubmit(e) {
-
         e.preventDefault();
 
         onSubmit({
@@ -46,18 +43,15 @@ export default function QuestionForm({
             option4,
             correctAnswer
         });
-
     }
 
     return (
-
         <form
             onSubmit={handleSubmit}
             className="space-y-5"
         >
 
             <div>
-
                 <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                     Question
                 </label>
@@ -72,7 +66,6 @@ export default function QuestionForm({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-
                 <div>
 
                     <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
@@ -132,7 +125,6 @@ export default function QuestionForm({
             </div>
 
             <div>
-
                 <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                     Correct Answer
                 </label>
@@ -166,11 +158,7 @@ export default function QuestionForm({
                 >
                     {initialData ? "Update Question" : "Save Question"}
                 </button>
-
             </div>
-
         </form>
-
     );
-
 }

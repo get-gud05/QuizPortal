@@ -1,9 +1,6 @@
 export default function Modal({ open, title, children, onClose }) {
-
     if (!open) return null;
-
     return (
-
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e1118]/75 backdrop-blur-md px-5 py-8">
 
             <div className="glass-card w-full max-w-2xl overflow-hidden rounded-[1.75rem]">
@@ -32,15 +29,9 @@ export default function Modal({ open, title, children, onClose }) {
                 </div>
 
                 <div className="p-8">
-
                     {children}
-
                 </div>
-
             </div>
-
         </div>
-
     );
-
 }

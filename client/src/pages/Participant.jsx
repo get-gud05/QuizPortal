@@ -63,9 +63,7 @@ export default function Participant() {
     }
 
     if (leaderboard) {
-
         return (
-
             <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
 
                 <section className="glass-card w-full max-w-2xl rounded-[1.25rem] p-6 sm:p-10">
@@ -98,23 +96,15 @@ export default function Participant() {
                                 </div>
 
                             </div>
-
                         ))}
-
                     </div>
-
                 </section>
-
             </main>
-
         );
-
     }
 
     if (currentQuestion) {
-
         return (
-
             <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
 
                 <section className="glass-card w-full max-w-2xl rounded-[1.25rem] p-6 sm:p-10">
@@ -158,21 +148,14 @@ export default function Participant() {
                             >
                                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#343329] text-sm font-bold text-[#aaa79d] transition group-hover:bg-[#b95137] group-hover:text-white">{String.fromCharCode(65 + index)}</span>{option}
                             </button>
-
                         ))}
-
                     </div>
-
                 </section>
-
             </main>
-
         );
-
     }
 
     if (waitingStatus) {
-
         const isFinalQuestion = waitingStatus === "leaderboard";
 
         return (
@@ -197,17 +180,12 @@ export default function Participant() {
                 </section>
             </main>
         );
-
     }
 
     if (joined) {
-
         return (
-
             <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
-
                 <section className="glass-card w-full max-w-xl rounded-[1.25rem] p-10 text-center">
-
                     <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-2xl bg-[#3d4425] text-3xl">⌛</div><p className="eyebrow">You’re in</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Waiting for the host</h1>
 
                     <p className="muted-copy mt-4">
@@ -217,19 +195,13 @@ export default function Participant() {
                     <p className="mt-3 text-sm font-medium text-[#aaa79d]">Your player code: <span className="rounded-md bg-[#303724] px-2 py-1 font-bold tracking-wider text-[#dce598]">{participantCode}</span></p>
 
                 </section>
-
             </main>
-
         );
-
     }
 
     return (
-
         <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
-
             <section className="glass-card w-full max-w-md rounded-[1.25rem] p-8 sm:p-10">
-
                 <div className="mb-8"><div className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-[#4d2d23] text-2xl text-[#f0ae7d]">◉</div><p className="eyebrow">Player access</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Join the quiz</h1><p className="muted-copy mt-3">Enter your name to take your seat.</p></div>
 
                 <input
@@ -245,11 +217,8 @@ export default function Participant() {
                 >
                     Join
                 </button>
-
             </section>
-
         </main>
-
     );
 
 }

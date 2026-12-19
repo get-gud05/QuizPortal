@@ -6,7 +6,6 @@ export default function QuestionTable({
 }) {
 
     return (
-
         <section className="glass-card overflow-hidden rounded-[1.25rem]">
 
             <div className="flex flex-col gap-4 border-b border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -23,7 +22,6 @@ export default function QuestionTable({
             </div>
 
             <div className="overflow-x-auto"><table className="w-full min-w-[560px]">
-
                 <thead>
 
                     <tr className="border-b border-white/10 bg-black/10 text-xs uppercase tracking-[.12em] text-[#aaa79d]">
@@ -37,9 +35,7 @@ export default function QuestionTable({
                 </thead>
 
                 <tbody>
-
                     {questions.map((q, index) => (
-
                         <tr
                             key={q.id}
                             className="border-b border-white/8 last:border-0 hover:bg-white/4"
@@ -74,13 +70,8 @@ export default function QuestionTable({
                         </tr>
 
                     ))}
-
                 </tbody>
-
             </table></div>
-
         </section>
-
     );
-
 }

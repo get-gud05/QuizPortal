@@ -1,11 +1,9 @@
 import { useNavigate } from "react-router-dom";
 
 export default function Home() {
-
     const navigate = useNavigate();
 
     return (
-
         <main className="screen-shell min-h-screen px-5 py-10 sm:px-8 lg:px-12">
             <div className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center justify-center">
                 <section className="glass-card grid w-full overflow-hidden rounded-[1.25rem] lg:grid-cols-[1.1fr_.9fr]">
@@ -51,7 +49,6 @@ export default function Home() {
                 </section>
                 </div>
         </main>
-
     );
 
 }

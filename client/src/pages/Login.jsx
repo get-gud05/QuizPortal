@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 export default function Login() {
-
     const navigate = useNavigate();
 
     const [username, setUsername] = useState("");
@@ -12,14 +11,12 @@ export default function Login() {
     const [isLoading, setIsLoading] = useState(false);
 
     async function handleLogin(e) {
-
         e.preventDefault();
 
         setError("");
         setIsLoading(true);
 
         try {
-
             const res = await api.post("/auth/login", {
                 username,
                 password
@@ -28,22 +25,17 @@ export default function Login() {
             localStorage.setItem("token", res.data.token);
 
             navigate("/dashboard");
-
         } catch (err) {
-
             setError(
                 err.response?.data?.message || "Login failed"
             );
         } finally {
             setIsLoading(false);
         }
-
     }
 
     return (
-
         <main className="screen-shell flex min-h-screen items-center justify-center px-5 py-10">
-
             <form
                 onSubmit={handleLogin}
                 className="glass-card w-full max-w-md rounded-[1.75rem] p-8 sm:p-10"
@@ -84,10 +76,7 @@ export default function Login() {
                 >
                     {isLoading ? "Logging in..." : "Login"}
                 </button>
-
             </form>
-
         </main>
-
     );
 }
