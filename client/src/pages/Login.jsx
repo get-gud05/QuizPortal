@@ -9,12 +9,14 @@ export default function Login() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
 
     async function handleLogin(e) {
 
         e.preventDefault();
 
         setError("");
+        setIsLoading(true);
 
         try {
 
@@ -32,7 +34,8 @@ export default function Login() {
             setError(
                 err.response?.data?.message || "Login failed"
             );
-
+        } finally {
+            setIsLoading(false);
         }
 
     }
@@ -76,9 +79,10 @@ export default function Login() {
 
                 <button
                     type="submit"
-                    className="w-full rounded-xl bg-[#d5795c] py-3 font-semibold text-white shadow-lg shadow-[#d5795c]/30 transition hover:bg-[#c96849] active:scale-[.99]"
+                    disabled={isLoading}
+                    className="w-full rounded-xl bg-[#d5795c] py-3 font-semibold text-white shadow-lg shadow-[#d5795c]/30 transition hover:bg-[#c96849] active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    Login
+                    {isLoading ? "Logging in..." : "Login"}
                 </button>
 
             </form>
