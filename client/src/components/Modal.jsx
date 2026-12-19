@@ -4,11 +4,8 @@ export default function Modal({ open, title, children, onClose }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e1118]/75 backdrop-blur-md px-5 py-8">
 
             <div className="glass-card w-full max-w-2xl overflow-hidden rounded-[1.75rem]">
-
                 <div className="flex items-center justify-between border-b border-white/10 px-8 py-6">
-
                     <div>
-
                         <p className="eyebrow text-[#d5795c]">
                             Quiz Manager
                         </p>
@@ -16,7 +13,6 @@ export default function Modal({ open, title, children, onClose }) {
                         <h2 className="display-title mt-1 text-3xl text-[#f7f2e9]">
                             {title}
                         </h2>
-
                     </div>
 
                     <button
@@ -25,7 +21,6 @@ export default function Modal({ open, title, children, onClose }) {
                     >
                         ×
                     </button>
-
                 </div>
 
                 <div className="p-8">

@@ -67,7 +67,6 @@ export default function QuestionForm({
 
             <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-
                     <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                         Option 1
                     </label>
@@ -77,11 +76,9 @@ export default function QuestionForm({
                         onChange={(e) => setOption1(e.target.value)}
                         className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
                     />
-
                 </div>
 
                 <div>
-
                     <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                         Option 2
                     </label>
@@ -91,11 +88,9 @@ export default function QuestionForm({
                         onChange={(e) => setOption2(e.target.value)}
                         className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
                     />
-
                 </div>
 
                 <div>
-
                     <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                         Option 3
                     </label>
@@ -105,11 +100,9 @@ export default function QuestionForm({
                         onChange={(e) => setOption3(e.target.value)}
                         className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
                     />
-
                 </div>
 
                 <div>
-
                     <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                         Option 4
                     </label>
@@ -119,9 +112,7 @@ export default function QuestionForm({
                         onChange={(e) => setOption4(e.target.value)}
                         className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition placeholder:text-[#8e8b83] focus:bg-white/10"
                     />
-
                 </div>
-
             </div>
 
             <div>
@@ -139,11 +130,9 @@ export default function QuestionForm({
                     <option value={3}>Option 3</option>
                     <option value={4}>Option 4</option>
                 </select>
-
             </div>
 
             <div className="flex justify-end gap-4 pt-2">
-
                 <button
                     type="button"
                     onClick={onCancel}

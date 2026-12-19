@@ -7,7 +7,6 @@ export default function QuestionTable({
 
     return (
         <section className="glass-card overflow-hidden rounded-[1.25rem]">
-
             <div className="flex flex-col gap-4 border-b border-white/10 p-6 sm:flex-row sm:items-center sm:justify-between">
 
                 <div><p className="eyebrow">Question bank</p><h2 className="display-title mt-1 text-3xl text-[#f7f2e9]">Questions</h2></div>
@@ -18,20 +17,15 @@ export default function QuestionTable({
                 >
                     + Add Question
                 </button>
-
             </div>
 
             <div className="overflow-x-auto"><table className="w-full min-w-[560px]">
                 <thead>
-
                     <tr className="border-b border-white/10 bg-black/10 text-xs uppercase tracking-[.12em] text-[#aaa79d]">
-
                         <th className="py-3 pl-6 text-left">#</th>
                         <th className="text-left">Question</th>
                         <th className="text-center">Actions</th>
-
                     </tr>
-
                 </thead>
 
                 <tbody>
@@ -66,9 +60,7 @@ export default function QuestionTable({
                                 </button>
 
                             </td>
-
                         </tr>
-
                     ))}
                 </tbody>
             </table></div>

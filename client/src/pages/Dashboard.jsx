@@ -7,7 +7,6 @@ import socket from "../services/socket";
 import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
-
     const navigate = useNavigate();
     const [quiz, setQuiz] = useState(null);
     const [questions, setQuestions] = useState([]);
@@ -60,7 +59,6 @@ export default function Dashboard() {
 
     async function saveQuestion(data) {
         try {
-
             if (editingQuestion) {
 
                 await api.put(`/questions/${editingQuestion.id}`, data);
@@ -79,7 +77,6 @@ export default function Dashboard() {
         } catch (err) {
 
             console.error(err);
-
         }
     }
 
@@ -89,15 +86,12 @@ export default function Dashboard() {
         }
 
         try {
-
             await api.delete(`/questions/${id}`);
 
             await loadData();
 
         } catch (err) {
-
             console.error(err);
-
         }
     }
 
@@ -156,7 +150,6 @@ export default function Dashboard() {
                             setEditingQuestion(null);
                         }}
                     />
-
                 </Modal>
 
                 <section className="glass-card mt-8 overflow-hidden rounded-[1.25rem]">
