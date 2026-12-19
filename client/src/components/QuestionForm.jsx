@@ -120,16 +120,31 @@ export default function QuestionForm({
                     Correct Answer
                 </label>
 
-                <select
-                    value={correctAnswer}
-                    onChange={(e) => setCorrectAnswer(Number(e.target.value))}
-                    className="field-dark w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[#f7f2e9] outline-none transition focus:bg-white/10"
-                >
-                    <option value={1}>Option 1</option>
-                    <option value={2}>Option 2</option>
-                    <option value={3}>Option 3</option>
-                    <option value={4}>Option 4</option>
-                </select>
+                <div className="relative">
+                    <select
+                        value={correctAnswer}
+                        onChange={(e) => setCorrectAnswer(Number(e.target.value))}
+                        className="field-dark w-full appearance-none rounded-xl border border-white/10 bg-white/5 py-3 pl-4 pr-10 text-[#f7f2e9] outline-none transition focus:bg-white/10"
+                    >
+                        <option value={1}>Option 1</option>
+                        <option value={2}>Option 2</option>
+                        <option value={3}>Option 3</option>
+                        <option value={4}>Option 4</option>
+                    </select>
+
+                    <svg
+                        className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#aaa79d]"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            fillRule="evenodd"
+                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                            clipRule="evenodd"
+                        />
+                    </svg>
+                </div>
             </div>
 
             <div className="flex justify-end gap-4 pt-2">
