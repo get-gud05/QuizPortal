@@ -10,9 +10,6 @@ export default function Home() {
                     <div className="relative overflow-hidden bg-[radial-gradient(ellipse_at_90%_30%,rgba(169,86,56,.32),transparent_27rem),linear-gradient(135deg,#211611,#382117_52%,#171d13)] p-8 text-white sm:p-14">
                         <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#a95038]/25 blur-2xl" />
                         <div className="relative">
-                            <div className="mb-10 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold tracking-wide text-[#e4e1d9]">
-                                <span className="h-2 w-2 rounded-full bg-[#d5795c]" /> LIVE QUIZ PLATFORM
-                            </div>
                             <p className="eyebrow mb-5">Quizly</p>
                             <h1 className="display-title max-w-md text-5xl leading-tight sm:text-6xl">Make every question count.</h1>
                             <p className="mt-6 max-w-md text-lg leading-8 text-[#c7c0b5]">Build engaging quizzes, invite your players, and follow every answer as it happens.</p>
