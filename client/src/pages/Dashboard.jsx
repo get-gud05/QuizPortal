@@ -14,6 +14,7 @@ export default function Dashboard() {
     const [participants, setParticipants] = useState([]);
     const [leaderboard, setLeaderboard] = useState([]);
     const [editingQuestion, setEditingQuestion] = useState(null);
+    const [deletingId, setDeletingId] = useState(null);
 
     useEffect(() => {
         loadData();
@@ -80,16 +81,13 @@ export default function Dashboard() {
         }
     }
 
-    async function deleteQuestion(id) {
-        if (!window.confirm("Delete this question?")) {
-            return;
-        }
+    async function confirmDelete() {
+        if (!deletingId) return;
 
         try {
-            await api.delete(`/questions/${id}`);
-
+            await api.delete(`/questions/${deletingId}`);
             await loadData();
-
+            setDeletingId(null);
         } catch (err) {
             console.error(err);
         }
@@ -130,7 +128,7 @@ export default function Dashboard() {
                         setShowModal(true);
                     }}
 
-                    onDelete={deleteQuestion}
+                    onDelete={(id) => setDeletingId(id)}
                 />
 
                 <Modal
@@ -150,6 +148,34 @@ export default function Dashboard() {
                             setEditingQuestion(null);
                         }}
                     />
+                </Modal>
+
+                <Modal
+                    open={Boolean(deletingId)}
+                    title="Delete Question"
+                    onClose={() => setDeletingId(null)}
+                >
+                    <p className="text-[#aaa79d]">
+                        Are you sure you want to delete this question? This action cannot be undone.
+                    </p>
+
+                    <div className="mt-6 flex justify-end gap-4">
+                        <button
+                            type="button"
+                            onClick={() => setDeletingId(null)}
+                            className="rounded-xl border border-white/10 bg-white/5 px-5 py-3 font-semibold text-[#e4e1d9] transition hover:bg-white/10"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={confirmDelete}
+                            className="rounded-xl border border-[#b95137]/40 bg-[#b95137] px-6 py-3 font-semibold text-white shadow-lg shadow-[#b95137]/30 transition hover:bg-[#a0432c]"
+                        >
+                            Delete
+                        </button>
+                    </div>
                 </Modal>
 
                 <section className="glass-card mt-8 overflow-hidden rounded-[1.25rem]">
