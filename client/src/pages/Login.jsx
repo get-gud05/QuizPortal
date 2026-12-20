@@ -47,6 +47,28 @@ export default function Login() {
                     <p className="mt-2 text-[#aaa79d]">Sign in to manage your quiz.</p>
                 </div>
 
+                <div className="mb-6 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-[#c7c0b5]">
+                    <div className="flex items-center justify-between gap-3">
+                        <p className="font-semibold text-[#f7f2e9]">Demo host credentials</p>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setUsername("AdminIeeeQuiz");
+                                setPassword("ieeeQuiz4478");
+                            }}
+                            className="rounded-lg bg-[#d5795c]/20 px-2.5 py-1 text-xs font-semibold text-[#f0ae7d] transition hover:bg-[#d5795c]/30"
+                        >
+                            Auto-fill
+                        </button>
+                    </div>
+                    <p className="mt-2">
+                        Username: <code className="text-[#f7f2e9]">AdminIeeeQuiz</code>
+                    </p>
+                    <p className="mt-0.5">
+                        Password: <code className="text-[#f7f2e9]">ieeeQuiz4478</code>
+                    </p>
+                </div>
+                
                 {error && (
                     <p className="mb-5 rounded-xl border border-[#b95137]/40 bg-[#3d2417]/60 px-4 py-3 text-sm text-[#f0ae7d]">
                         {error}
