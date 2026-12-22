@@ -5,16 +5,33 @@ const { v4: uuidv4 } = require("uuid");
 const quizManager = require("./quizManager");
 
 function quizSocket(io) {
+    let questionInterval = null;
+    let nextQuestionTimeout = null;
+
+    function stopTimers() {
+        if (questionInterval) {
+            clearInterval(questionInterval);
+            questionInterval = null;
+        }
+        if (nextQuestionTimeout) {
+            clearTimeout(nextQuestionTimeout);
+            nextQuestionTimeout = null;
+        }
+    }
+
     function startTimer(io) {
+        stopTimers();
+
         let timeLeft = QUIZ_CONFIG.QUESTION_TIME;
         io.emit("timerUpdate", timeLeft);
 
-        const interval = setInterval(() => {
+        questionInterval = setInterval(() => {
             timeLeft--;
             io.emit("timerUpdate", timeLeft);
 
             if (timeLeft <= 0) {
-                clearInterval(interval);
+                clearInterval(questionInterval);
+                questionInterval = null;
 
                 quizManager.endQuestion();
 
@@ -29,20 +46,17 @@ function quizSocket(io) {
                 io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
                 console.log("Question Time Over");
 
-                setTimeout(() => {
+                nextQuestionTimeout = setTimeout(() => {
+                    nextQuestionTimeout = null;
+
                     if (quizManager.hasNextQuestion()) {
-
                         const nextQuestion = quizManager.nextQuestion();
-
                         io.emit("question", nextQuestion);
-
                         startTimer(io);
                     } else {
                         const leaderboard = quizManager.getFinalLeaderboard();
-
                         io.emit("finalLeaderboard", leaderboard);
                     }
-
                 }, QUIZ_CONFIG.LEADERBOARD_TIME * 1000);
             }
         }, 1000);
@@ -67,6 +81,7 @@ function quizSocket(io) {
         socket.on("startQuiz", async () => {
             try {
                 await quizManager.loadQuestions();
+                stopTimers();
 
                 quizManager.resetQuiz();
 
@@ -113,6 +128,9 @@ function quizSocket(io) {
 
         socket.on("disconnect", () => {
             quizManager.removeParticipant(socket.id);
+            if (quizManager.getParticipants().length === 0) {
+                stopTimers();
+            }
 
             io.emit(
                 "participantsUpdated",
