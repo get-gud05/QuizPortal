@@ -130,6 +130,7 @@ function quizSocket(io) {
             quizManager.removeParticipant(socket.id);
             if (quizManager.getParticipants().length === 0) {
                 stopTimers();
+                io.emit("quizStopped");
             }
 
             io.emit(

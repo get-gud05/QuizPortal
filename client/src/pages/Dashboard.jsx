@@ -15,6 +15,9 @@ export default function Dashboard() {
     const [leaderboard, setLeaderboard] = useState([]);
     const [editingQuestion, setEditingQuestion] = useState(null);
     const [deletingId, setDeletingId] = useState(null);
+    const [quizActive, setQuizActive] = useState(false);
+    const [questionIndex, setQuestionIndex] = useState(0);
+    const [timeLeft, setTimeLeft] = useState(null);
 
     useEffect(() => {
         loadData();
@@ -31,13 +34,36 @@ export default function Dashboard() {
             setLeaderboard(data);
         });
 
-        return () => {
+        socket.on("question", () => {
+            setQuizActive(true);
+            setQuestionIndex((prev) => prev + 1);
+        });
 
+        socket.on("timerUpdate", (time) => {
+            setTimeLeft(time);
+        });
+
+        socket.on("finalLeaderboard", () => {
+            setQuizActive(false);
+            setTimeLeft(null);
+            setQuestionIndex(0);
+        });
+
+        socket.on("quizStopped", () => {
+            setQuizActive(false);
+            setTimeLeft(null);
+            setQuestionIndex(0);
+        });
+
+        return () => {
             socket.off("participantsUpdated");
             socket.off("leaderboardUpdate");
+            socket.off("question");
+            socket.off("timerUpdate");
+            socket.off("finalLeaderboard");
+            socket.off("quizStopped");
 
             socket.disconnect();
-
         };
     }, []);
 
@@ -47,6 +73,7 @@ export default function Dashboard() {
     }
 
     function startQuiz() {
+        setQuestionIndex(0);
         socket.emit("startQuiz");
     }
 
@@ -188,12 +215,26 @@ export default function Dashboard() {
                             </p>
                         </div>
 
-                        <button
-                            onClick={startQuiz}
-                            className="olive-button rounded-xl px-6 py-3 font-semibold transition"
-                        >
-                            Start Quiz
-                        </button>
+                        {quizActive ? (
+                            <div className="flex items-center gap-4 rounded-xl border border-[#b8c26e]/30 bg-[#2d331a]/70 px-5 py-3">
+                                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#b8c26e]" />
+                                <div>
+                                    <p className="text-sm font-semibold text-[#f7f2e9]">
+                                        Question {questionIndex} of {questions.length}
+                                    </p>
+                                    <p className="text-xs text-[#b8c26e]">
+                                        {timeLeft > 0 ? `⏱ ${timeLeft}s remaining` : "Showing leaderboard…"}
+                                    </p>
+                                </div>
+                            </div>
+                        ) : (
+                            <button
+                                onClick={startQuiz}
+                                className="olive-button rounded-xl px-6 py-3 font-semibold transition"
+                            >
+                                Start Quiz
+                            </button>
+                        )}
                     </div>
 
                     <div className="space-y-2 p-6">
