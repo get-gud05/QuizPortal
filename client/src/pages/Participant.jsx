@@ -1,5 +1,5 @@
-import { useState } from "react";
 import socket from "../services/socket";
+import { useEffect, useState } from "react";
 
 export default function Participant() {
 
@@ -15,6 +15,12 @@ export default function Participant() {
     const [leaderboard, setLeaderboard] = useState(null);
     const [waitingStatus, setWaitingStatus] = useState(null);
     const [participantCode, setParticipantCode] = useState("");
+
+    useEffect(() => {
+        return () => {
+            socket.disconnect();
+        };
+    }, []);
 
     function joinQuiz() {
 
