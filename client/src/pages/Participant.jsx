@@ -43,6 +43,7 @@ export default function Participant() {
         });
 
         socket.on("question", (question) => {
+            setLeaderboard(null);
             setCurrentQuestion(question);
             setSelectedAnswer(null);
             setWaitingStatus(null);
