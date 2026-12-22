@@ -77,14 +77,14 @@ function quizSocket(io) {
             io.emit("participantsUpdated", quizManager.getParticipants());
             io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
         });
-
+        
         socket.on("startQuiz", async () => {
             try {
                 await quizManager.loadQuestions();
                 stopTimers();
 
                 quizManager.resetQuiz();
-
+                io.emit("scoreUpdate", { score: 0 });
                 io.emit("leaderboardUpdate", quizManager.getFinalLeaderboard());
 
                 const question = quizManager.startQuestion();
