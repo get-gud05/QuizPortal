@@ -102,6 +102,11 @@ function quizSocket(io) {
             }
         });
 
+        socket.on("stopQuiz", () => {
+            stopTimers();
+            io.emit("quizStopped");
+        });
+
         socket.on("submitAnswer", (selectedIndex) => {
             const result = quizManager.submitAnswer(
                 socket.id,

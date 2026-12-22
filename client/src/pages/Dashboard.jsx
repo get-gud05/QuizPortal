@@ -77,6 +77,10 @@ export default function Dashboard() {
         socket.emit("startQuiz");
     }
 
+    function stopQuiz() {
+        socket.emit("stopQuiz");
+    }
+
     async function loadData() {
         const quizRes = await api.get("/quiz");
         const questionRes = await api.get("/questions");
@@ -216,16 +220,25 @@ export default function Dashboard() {
                         </div>
 
                         {quizActive ? (
-                            <div className="flex items-center gap-4 rounded-xl border border-[#b8c26e]/30 bg-[#2d331a]/70 px-5 py-3">
-                                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#b8c26e]" />
-                                <div>
-                                    <p className="text-sm font-semibold text-[#f7f2e9]">
-                                        Question {questionIndex} of {questions.length}
-                                    </p>
-                                    <p className="text-xs text-[#b8c26e]">
-                                        {timeLeft > 0 ? `⏱ ${timeLeft}s remaining` : "Showing leaderboard…"}
-                                    </p>
+                            <div className="flex flex-wrap items-center gap-3">
+                                <div className="flex items-center gap-4 rounded-xl border border-[#b8c26e]/30 bg-[#2d331a]/70 px-5 py-3">
+                                    <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#b8c26e]" />
+                                    <div>
+                                        <p className="text-sm font-semibold text-[#f7f2e9]">
+                                            Question {questionIndex} of {questions.length}
+                                        </p>
+                                        <p className="text-xs text-[#b8c26e]">
+                                            {timeLeft > 0 ? `⏱ ${timeLeft}s remaining` : "Showing leaderboard…"}
+                                        </p>
+                                    </div>
                                 </div>
+
+                                <button
+                                    onClick={stopQuiz}
+                                    className="rounded-xl border border-[#b95137]/40 bg-[#351d17] px-5 py-3 font-semibold text-[#f0ae7d] transition hover:bg-[#4d2d23]"
+                                >
+                                    Stop Quiz
+                                </button>
                             </div>
                         ) : (
                             <button

@@ -34,6 +34,7 @@ export default function Participant() {
         socket.off("scoreUpdate");
         socket.off("finalLeaderboard");
         socket.off("answerSubmitted");
+        socket.off("quizStopped");
 
         socket.emit("joinQuiz", name);
 
@@ -67,6 +68,13 @@ export default function Participant() {
             setWaitingStatus(isFinalQuestion ? "leaderboard" : "next-question");
         });
 
+        socket.on("quizStopped", () => {
+            setCurrentQuestion(null);
+            setSelectedAnswer(null);
+            setWaitingStatus(null);
+            setLeaderboard(null);
+            setScore(0);
+        });
     }
 
     if (leaderboard) {
