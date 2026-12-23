@@ -82,11 +82,18 @@ export default function Dashboard() {
     }
 
     async function loadData() {
-        const quizRes = await api.get("/quiz");
-        const questionRes = await api.get("/questions");
-
-        setQuiz(quizRes.data);
-        setQuestions(questionRes.data);
+        try {
+            const quizRes = await api.get("/quiz");
+            const questionRes = await api.get("/questions");
+            setQuiz(quizRes.data);
+            setQuestions(questionRes.data);
+        } catch (err) {
+            if (err.response?.status === 401) {
+                localStorage.removeItem("token");
+                navigate("/login");
+            }
+            console.error(err);
+        }
     }
 
     async function saveQuestion(data) {
