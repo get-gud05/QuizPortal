@@ -219,19 +219,26 @@ export default function Participant() {
             <section className="glass-card w-full max-w-md rounded-[1.25rem] p-8 sm:p-10">
                 <div className="mb-8"><div className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-[#4d2d23] text-2xl text-[#f0ae7d]">◉</div><p className="eyebrow">Player access</p><h1 className="display-title mt-2 text-4xl text-[#f7f2e9]">Join the quiz</h1><p className="muted-copy mt-3">Enter your name to take your seat.</p></div>
 
-                <input
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Enter your name"
-                    className="field-dark mb-4 w-full rounded-xl px-4 py-3 transition"
-                />
-
-                <button
-                    onClick={joinQuiz}
-                    className="coral-button w-full rounded-xl py-3 font-semibold transition active:scale-[.99]"
+                <form
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        joinQuiz();
+                    }}
                 >
-                    Join
-                </button>
+                    <input
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Enter your name"
+                        className="field-dark mb-4 w-full rounded-xl px-4 py-3 transition"
+                    />
+
+                    <button
+                        type="submit"
+                        className="coral-button w-full rounded-xl py-3 font-semibold transition active:scale-[.99]"
+                    >
+                        Join Quiz
+                    </button>
+                </form>
             </section>
         </main>
     );

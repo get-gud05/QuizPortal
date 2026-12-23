@@ -4,7 +4,6 @@ const jwt = require("jsonwebtoken");
 
 exports.login = async (req, res) => {
     try {
-
         const { username, password } = req.body;
 
         const host = await prisma.host.findUnique({
