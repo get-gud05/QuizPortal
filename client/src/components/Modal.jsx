@@ -1,4 +1,17 @@
+import { useEffect } from "react";
+
 export default function Modal({ open, title, children, onClose }) {
+    useEffect(() => {
+        if (!open) return;
+        function handleKeyDown(e) {
+            if (e.key === "Escape") {
+                onClose();
+            }
+        }
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [open, onClose]);
+    
     if (!open) return null;
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0e1118]/75 backdrop-blur-md px-5 py-8">
