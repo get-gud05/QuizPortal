@@ -10,9 +10,11 @@ export default function QuestionForm({
     const [option2, setOption2] = useState("");
     const [option3, setOption3] = useState("");
     const [option4, setOption4] = useState("");
+    const [error, setError] = useState("");
     const [correctAnswer, setCorrectAnswer] = useState(1);
 
     useEffect(() => {
+        setError("");
         if (!initialData) {
             setQuestion("");
             setOption1("");
@@ -35,14 +37,28 @@ export default function QuestionForm({
     function handleSubmit(e) {
         e.preventDefault();
 
-        onSubmit({
-            question,
-            option1,
-            option2,
-            option3,
-            option4,
+        const trimmed = {
+            question: question.trim(),
+            option1: option1.trim(),
+            option2: option2.trim(),
+            option3: option3.trim(),
+            option4: option4.trim(),
             correctAnswer
-        });
+        };
+
+        if (
+            !trimmed.question ||
+            !trimmed.option1 ||
+            !trimmed.option2 ||
+            !trimmed.option3 ||
+            !trimmed.option4
+        ) {
+            setError("Please fill in the question and all 4 options.");
+            return;
+        }
+
+        setError("");
+        onSubmit(trimmed);
     }
 
     return (
@@ -50,7 +66,12 @@ export default function QuestionForm({
             onSubmit={handleSubmit}
             className="space-y-5"
         >
-
+            {error && (
+                <p className="rounded-xl border border-[#b95137]/40 bg-[#3d2417]/60 px-4 py-3 text-sm text-[#f0ae7d]">
+                    {error}
+                </p>
+            )}
+            
             <div>
                 <label className="mb-2 block text-sm font-semibold text-[#d5795c]">
                     Question
