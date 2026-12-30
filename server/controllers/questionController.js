@@ -23,6 +23,13 @@ async function addQuestion(req, res) {
             });
         }
 
+        const answerNum = Number(correctAnswer);
+        if (!Number.isInteger(answerNum) || answerNum < 1 || answerNum > 4) {
+            return res.status(400).json({
+                message: "correctAnswer must be an integer between 1 and 4"
+            });
+        }
+
         const quiz = await prisma.quiz.findFirst();
 
         if (!quiz) {
@@ -92,7 +99,16 @@ async function updateQuestion(req, res) {
             option4,
             correctAnswer
         } = req.body;
-
+        
+        if (correctAnswer !== undefined) {
+            const answerNum = Number(correctAnswer);
+            if (!Number.isInteger(answerNum) || answerNum < 1 || answerNum > 4) {
+                return res.status(400).json({
+                    message: "correctAnswer must be an integer between 1 and 4"
+                });
+            }
+        }
+        
         const updatedQuestion = await prisma.question.update({
             where: {
                 id: Number(id)
