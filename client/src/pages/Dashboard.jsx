@@ -18,6 +18,7 @@ export default function Dashboard() {
     const [quizActive, setQuizActive] = useState(false);
     const [questionIndex, setQuestionIndex] = useState(0);
     const [timeLeft, setTimeLeft] = useState(null);
+    const [quizError, setQuizError] = useState("");
 
     useEffect(() => {
         loadData();
@@ -55,6 +56,10 @@ export default function Dashboard() {
             setQuestionIndex(0);
         });
 
+        socket.on("quizError", ({ message }) => {
+            setQuizError(message || "Unable to start quiz.");
+        });
+
         return () => {
             socket.off("participantsUpdated");
             socket.off("leaderboardUpdate");
@@ -62,6 +67,7 @@ export default function Dashboard() {
             socket.off("timerUpdate");
             socket.off("finalLeaderboard");
             socket.off("quizStopped");
+            socket.off("quizError");
 
             socket.disconnect();
         };
@@ -74,6 +80,7 @@ export default function Dashboard() {
 
     function startQuiz() {
         setQuestionIndex(0);
+        setQuizError("");
         socket.emit("startQuiz");
     }
 
@@ -152,6 +159,19 @@ export default function Dashboard() {
                         Logout
                     </button>
                 </header>
+                
+                {quizError && (
+                    <div className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-[#b95137]/40 bg-[#3d2417]/60 px-4 py-3 text-sm text-[#f0ae7d]">
+                        <span>{quizError}</span>
+                        <button
+                            type="button"
+                            onClick={() => setQuizError("")}
+                            className="font-semibold text-[#f7f2e9] hover:opacity-80"
+                        >
+                            Dismiss
+                        </button>
+                    </div>
+                )}
                 
                 <QuestionTable
                     questions={questions}
