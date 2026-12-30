@@ -47,7 +47,7 @@ async function addQuestion(req, res) {
                 option2,
                 option3,
                 option4,
-                correctAnswer,
+                correctAnswer: answerNum,
                 order: count + 1,
                 quizId: quiz.id
             }
@@ -108,7 +108,7 @@ async function updateQuestion(req, res) {
                 });
             }
         }
-        
+
         const updatedQuestion = await prisma.question.update({
             where: {
                 id: Number(id)
@@ -119,7 +119,7 @@ async function updateQuestion(req, res) {
                 option2,
                 option3,
                 option4,
-                correctAnswer
+                correctAnswer: correctAnswer !== undefined ? Number(correctAnswer) : undefined
             }
         });
 
